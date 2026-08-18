@@ -1,0 +1,31 @@
+# Node & Frontend
+node_modules/
+frontend-resunvime/node_modules/
+.next/
+frontend-resunvime/.next/
+frontend-resunvime/out/
+frontend-resunvime/build/
+.npm
+*.log
+
+# Java & Backend (Maven)
+target/
+api-hub/target/
+api-hub/uploads/*
+!api-hub/uploads/.gitkeep
+*.class
+*.jar
+*.war
+
+# Environment Variables & Local Configs
+.env*.local
+.env
+api-hub/src/main/resources/application-local.properties
+
+# IDEs & System Files
+.idea/
+.vscode/
+*.iml
+*.iws
+.DS_Store
+Thumbs.db
