@@ -18,4 +18,8 @@ public class EscuelaService {
     public List<Escuela> listarEscuelas() {
         return escuelaRepository.obtenerTodas();
     }
+
+    public Escuela obtenerPorId(Long idEscuela) {
+        return escuelaRepository.obtenerPorId(idEscuela);
+    }
 }

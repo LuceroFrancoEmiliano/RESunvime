@@ -5,7 +5,10 @@ import com.unvime.api_hub.dto.EditarApunteRequest;
 import com.unvime.api_hub.model.Apunte;
 import com.unvime.api_hub.service.ApunteService;
 import com.unvime.api_hub.service.FileStorageService;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -55,6 +58,30 @@ public class ApunteController {
         return apunteService.listarPorCarrera(idCarrera);
     }
 
+    @GetMapping("/archivo/**")
+    public ResponseEntity<Resource> verArchivoPdf(jakarta.servlet.http.HttpServletRequest request) {
+        try {
+            String uri = request.getRequestURI();
+            String prefix = "/api/apuntes/archivo/";
+            int index = uri.indexOf(prefix);
+            String nombreArchivo = (index != -1) ? uri.substring(index + prefix.length()) : "";
+
+            Resource recurso = fileStorageService.cargarComoRecurso(nombreArchivo);
+            String contentType = "application/pdf";
+            String filename = recurso.getFilename();
+            if (filename != null && !filename.toLowerCase().endsWith(".pdf")) {
+                contentType = "application/octet-stream";
+            }
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType(contentType))
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + filename + "\"")
+                    .body(recurso);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+    }
+
     @PostMapping
     public ResponseEntity<?> crearApunte(@RequestBody CrearApunteRequest request) {
         boolean ok = apunteService.crearApunte(request);
@@ -68,11 +95,11 @@ public class ApunteController {
     @PostMapping("/subir-archivo")
     public ResponseEntity<?> subirArchivoFisico(@RequestParam("file") MultipartFile file) {
         try {
-            String rutaArchivo = fileStorageService.guardarArchivo(file);
-            return ResponseEntity.ok(Map.of("ruta_archivo", rutaArchivo, "nombre_original", file.getOriginalFilename()));
+            Map<String, Object> resultado = fileStorageService.guardarYAnalizar(file);
+            return ResponseEntity.ok(resultado);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "No se pudo almacenar el archivo: " + e.getMessage()));
+                    .body(Map.of("error", "No se pudo procesar el archivo: " + e.getMessage()));
         }
     }
 

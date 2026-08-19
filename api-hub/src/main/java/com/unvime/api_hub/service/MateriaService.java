@@ -26,4 +26,8 @@ public class MateriaService {
     public List<Materia> listarPorCarreraYAnio(Long idCarrera, Integer anio) {
         return materiaRepository.obtenerPorCarreraYAnio(idCarrera, anio);
     }
+
+    public Materia obtenerPorId(Long idMateria) {
+        return materiaRepository.obtenerPorId(idMateria);
+    }
 }

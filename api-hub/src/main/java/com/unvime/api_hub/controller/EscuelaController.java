@@ -2,7 +2,9 @@ package com.unvime.api_hub.controller;
 
 import com.unvime.api_hub.model.Escuela;
 import com.unvime.api_hub.service.EscuelaService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,5 +23,14 @@ public class EscuelaController {
     @GetMapping
     public List<Escuela> getEscuelas() {
         return escuelaService.listarEscuelas();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Escuela> getEscuelaPorId(@PathVariable Long id) {
+        Escuela esc = escuelaService.obtenerPorId(id);
+        if (esc == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(esc);
     }
 }

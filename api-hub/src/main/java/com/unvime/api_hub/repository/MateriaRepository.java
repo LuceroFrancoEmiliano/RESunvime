@@ -38,4 +38,10 @@ public class MateriaRepository {
         String sql = "SELECT id_materia, id_carrera, nombre, anio_cursada, tipo_duracion FROM materias WHERE id_carrera = ? AND anio_cursada = ? ORDER BY nombre ASC";
         return jdbcTemplate.query(sql, materiaRowMapper, idCarrera, anioCursada);
     }
+
+    public Materia obtenerPorId(Long idMateria) {
+        String sql = "SELECT id_materia, id_carrera, nombre, anio_cursada, tipo_duracion FROM materias WHERE id_materia = ?";
+        List<Materia> resultados = jdbcTemplate.query(sql, materiaRowMapper, idMateria);
+        return resultados.isEmpty() ? null : resultados.get(0);
+    }
 }

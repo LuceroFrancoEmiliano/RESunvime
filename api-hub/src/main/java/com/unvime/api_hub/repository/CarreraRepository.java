@@ -31,4 +31,10 @@ public class CarreraRepository {
         String sql = "SELECT id_carrera, id_escuela, nombre FROM carreras WHERE id_escuela = ? ORDER BY nombre ASC";
         return jdbcTemplate.query(sql, carreraRowMapper, idEscuela);
     }
+
+    public Carrera obtenerPorId(Long idCarrera) {
+        String sql = "SELECT id_carrera, id_escuela, nombre FROM carreras WHERE id_carrera = ?";
+        List<Carrera> resultados = jdbcTemplate.query(sql, carreraRowMapper, idCarrera);
+        return resultados.isEmpty() ? null : resultados.get(0);
+    }
 }

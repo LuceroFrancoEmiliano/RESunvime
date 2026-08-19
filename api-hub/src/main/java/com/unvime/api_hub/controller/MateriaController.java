@@ -2,6 +2,7 @@ package com.unvime.api_hub.controller;
 
 import com.unvime.api_hub.model.Materia;
 import com.unvime.api_hub.service.MateriaService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,6 +20,15 @@ public class MateriaController {
     @GetMapping
     public List<Materia> getMaterias() {
         return materiaService.listarMaterias();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Materia> getMateriaPorId(@PathVariable Long id) {
+        Materia m = materiaService.obtenerPorId(id);
+        if (m == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(m);
     }
 
     @GetMapping("/carrera/{idCarrera}")

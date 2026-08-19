@@ -22,4 +22,8 @@ public class CarreraService {
     public List<Carrera> listarPorEscuela(Long idEscuela) {
         return carreraRepository.obtenerPorEscuela(idEscuela);
     }
+
+    public Carrera obtenerPorId(Long idCarrera) {
+        return carreraRepository.obtenerPorId(idCarrera);
+    }
 }

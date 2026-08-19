@@ -25,4 +25,10 @@ public class EscuelaRepository {
         String sql = "SELECT id_escuela, nombre FROM escuelas ORDER BY nombre ASC";
         return jdbcTemplate.query(sql, escuelaRowMapper);
     }
+
+    public Escuela obtenerPorId(Long idEscuela) {
+        String sql = "SELECT id_escuela, nombre FROM escuelas WHERE id_escuela = ?";
+        List<Escuela> resultados = jdbcTemplate.query(sql, escuelaRowMapper, idEscuela);
+        return resultados.isEmpty() ? null : resultados.get(0);
+    }
 }
