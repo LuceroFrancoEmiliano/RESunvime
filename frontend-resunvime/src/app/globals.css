@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta Oficial de la UNViMe */
+  --color-unvime-salud: #0ea5e9;
+  --color-unvime-economia: #f97316;
+  --color-unvime-sociales: #d946ef;
+  --color-unvime-ingenieria: #7e22ce;
+  --color-unvime-medicina: #10b981;
+  --color-unvime-dark: #1f2937;
+}
+
+/* Configuraciones base opcionales */
+@layer base {
+  body {
+    background-color: var(--color-gray-50);
+    color: var(--color-unvime-dark);
+  }
+}
